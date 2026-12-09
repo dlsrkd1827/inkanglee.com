@@ -190,7 +190,7 @@ main { padding-bottom: 80px; overflow-x: clip; }
     backdrop-filter: blur(6px);
   }
 
-  main.d { max-width: 720px; margin: 0 auto; padding: 96px 16px 64px; }
+  main.d { max-width: 720px; margin: 0 auto; padding: 112px 16px 64px; }
   main.d .txt [style*="text-align:center"] { text-align: left !important; }
 }
 
@@ -376,7 +376,7 @@ main.c .archive a:hover img { opacity: .85; }
 }
 /* ③ 태블릿 */
 @media (min-width: 768px) and (max-width: 999px) {
-  main.c { max-width: 720px; margin: 0 auto; padding: 96px 16px 64px; }
+  main.c { max-width: 720px; margin: 0 auto; padding: 112px 16px 64px; }
   main.c .work, main.c .archive { width: auto; }
   main.c .archive { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
 }
