@@ -14,7 +14,6 @@ WORKS = [
     ("lightgrass-01", "%EB%B3%B5%EC%A0%9C-motorized-wheelchair-sensory-rel-1", "Lightgrass 01 2025"),
     ("susu-sangseung", "%EB%B3%B5%EC%A0%9C-motorized-wheelchair-sensory-rel", "수수상승 흑환재생 手手相承 黑環再生 2025"),
     ("sensory-relay-01", "sensoryrelay01", "Sensory Relay 01 2024"),
-    ("drawing-suit-01-02", "drawingsuit01-02", "Drawing Suit 01_02 2024"),
     ("performing-suit-02", "performing-suit-02-2023", "Performing Suit 02 2023"),
     ("performing-suit-01", "%ED%8D%BC%ED%8F%AC%EB%B0%8D-%EC%88%98%ED%8A%B8-01-2022-12", "Performing Suit 01 2022"),
     ("drawing-suit-02", "%EB%93%9C%EB%A1%9C%EC%9E%89-%EC%88%98%ED%8A%B8-02-2022", "Drawing Suit 02 2022"),
@@ -517,9 +516,11 @@ def build():
         extra = ("<style>\n@media (min-width:1000px){\n" + "\n".join(dict.fromkeys(pg.css)) + "\n}\n"
                  + ("@media (max-width:767px){\n" + "\n".join(dict.fromkeys(mcss)) + "\n}\n" if mcss else "")
                  + "</style>\n")
-        body = nav_html(name) + "\n" + mobile_nav(name) + f'<main id="main" class="d">\n{main}\n</main>\n'
+        app = os.path.join(os.path.dirname(os.path.abspath(__file__)), "append", name + ".html")
+        app = ('<div class="append">\n' + open(app, encoding="utf8").read() + '</div>\n') if os.path.exists(app) else ""
+        body = nav_html(name) + "\n" + mobile_nav(name) + f'<main id="main" class="d">\n{main}\n{app}</main>\n'
         if mmain:
-            body += f'<main class="m">\n{mmain}\n</main>\n'
+            body += f'<main class="m">\n{mmain}\n{app}</main>\n'
         write(name, title, f"LEE IN KANG 이인강 — {label}", body,
               bodycls=f"page-{name}" + (" has-m" if mmain else ""), extra=extra)
         print(name, "img", pg.nimg, "vid", pg.nvid)

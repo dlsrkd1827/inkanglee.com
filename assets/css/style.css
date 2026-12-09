@@ -472,3 +472,14 @@ main.home .tile:hover .cap { color: #000; }
 @media (max-width: 767px) {
   .back { top: 20px; left: auto; right: 12px; z-index: 70; padding: 4px 6px; font-size: 11px; background: rgba(255,255,255,.8); }
 }
+
+/* 페이지 맨 아래 덧붙인 사진 (예: Drawing Suit 01 아래 01_02 사진) */
+.append { clear: both; padding: 60px 0 0; }
+.append-photo { width: 600px; max-width: 100%; margin: 0 auto; }
+.append-photo img { width: 100%; height: auto; }
+.append-photo figcaption { margin-top: 10px; font: 300 13px/1.5 var(--sans); color: var(--nav); }
+@media (max-width: 767px) {
+  .append { padding: 21px 20px 40px; }
+  .append-photo { width: 280px; }
+  .append-photo figcaption { font-size: 10px; }
+}
