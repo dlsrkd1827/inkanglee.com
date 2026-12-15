@@ -47,7 +47,7 @@ ALL = WORKS + [MEMORY] + ARCHIVE + TAIL
 # 직접 만든 페이지 (Wix 원본 없음): (파일명, 메뉴 라벨). 본문은 _build/custom/<파일명>.html
 CUSTOM = [
     ("highway-to-hell", "Highway to Hell: 사라질 기계들을 위한 마지막 파티 2026"),
-    ("unheard-sukhi-kang", "들어보지 못한 소리 | 강석희 2026"),
+    ("unheard-sukhi-kang", "예불 Yebul 2026"),
 ]
 CUSTOM_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "custom")
 SLUG2FILE = {urllib.parse.unquote(s).lower(): f for f, s, _ in ALL}
