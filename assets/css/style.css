@@ -36,6 +36,8 @@ body {
   color: var(--text);
   font: 300 15px/1.4 var(--sans);
   -webkit-font-smoothing: antialiased;
+  word-break: keep-all;      /* 한글: 단어 중간(스/페인)에서 줄바꿈하지 않음 */
+  overflow-wrap: break-word; /* 한 줄보다 긴 단어·주소만 예외로 끊음 */
 }
 img, video, iframe, svg { display: block; }
 a { color: inherit; }
