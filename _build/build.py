@@ -47,6 +47,7 @@ ALL = WORKS + [MEMORY] + ARCHIVE + TAIL
 # 직접 만든 페이지 (Wix 원본 없음): (파일명, 메뉴 라벨). 본문은 _build/custom/<파일명>.html
 CUSTOM = [
     ("highway-to-hell", "Highway to Hell: 사라질 기계들을 위한 마지막 파티 2026"),
+    ("unheard-sukhi-kang", "들어보지 못한 소리 | 강석희 2026"),
 ]
 CUSTOM_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "custom")
 SLUG2FILE = {urllib.parse.unquote(s).lower(): f for f, s, _ in ALL}
@@ -94,7 +95,23 @@ ADDITIONS = json.load(open(ADD_FILE, encoding="utf8"))["items"] if os.path.exist
 
 def apply_additions(page, h):
     """heading 과 글자가 같은 문단 바로 다음(=그 목록 맨 위)에, 다음 문단과 같은 모양의 새 줄을 넣는다."""
-    for it in reversed([a for a in ADDITIONS if a["page"] == page]):
+    # 새 섹션: "before" 로 지정한 제목 바로 앞에 [제목, 항목들, 빈 줄 2개] 를 넣는다
+    for sec in [a for a in ADDITIONS if a["page"] == page and "before" in a]:
+        paras = list(re.finditer(r"<p[^>]*>.*?</p>", h, re.S))
+        for i, m in enumerate(paras[:-1]):
+            text = re.sub(r"<[^>]+>", "", m.group(0)).replace("&nbsp;", " ").replace("\u200b", "").strip()
+            if text == sec["before"]:
+                open_tag = re.match(r"<p[^>]*>", m.group(0)).group(0)
+                blank = f'{open_tag}<span>\u200b</span></p>\n\n'
+                block = f'{open_tag}<span style="font-weight:bold;">{H.escape(sec["heading"])}</span></p>\n\n'
+                for e in sec["entries"]:
+                    block += (f'{open_tag}<span style="font-weight:bold;">{H.escape(e["year"])} </span>'
+                              f'<span>{H.escape(e["text"], quote=False)}</span></p>\n\n')
+                h = h[:m.start()] + block + blank + blank + h[m.start():]
+                break
+        else:
+            print("  ! section anchor not found:", page, sec["before"])
+    for it in reversed([a for a in ADDITIONS if a["page"] == page and "before" not in a]):
         paras = list(re.finditer(r"<p[^>]*>.*?</p>", h, re.S))
         for i, m in enumerate(paras[:-1]):
             text = re.sub(r"<[^>]+>", "", m.group(0)).replace("&nbsp;", " ").strip()

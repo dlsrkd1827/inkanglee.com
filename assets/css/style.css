@@ -484,3 +484,8 @@ main.home .tile:hover .cap { color: #000; }
   .append-photo { width: 280px; }
   .append-photo figcaption { font-size: 10px; }
 }
+
+/* 협업 작업 크레딧 (제목 바로 아래) */
+@media (min-width: 768px) { main.c .work-text.credit { margin-top: -40px; } }
+@media (max-width: 767px) { main.c .work-text.credit { margin-top: 12px; } main.c .work-text.credit p { font-size: 10px; } }
+main.c .work-text.credit p { font-size: 13px; color: var(--nav); }
