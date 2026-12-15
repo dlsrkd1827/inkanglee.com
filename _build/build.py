@@ -124,6 +124,14 @@ def cv_hang(h):
         last[0] = year
         return (f'<p class="font_8 cv-e{wide}{" same" if same else ""}"{attrs}><span class="cv-y">{"" if same else year}</span>'
                 f'<span class="cv-t">{"".join(parts)}</span></p>')
+    def split_br(m):  # Wix가 두 항목을 <br>로 한 문단에 넣은 경우 → 항목마다 문단 하나
+        attrs, inner = m.group(1), m.group(2)
+        segs = re.split(r"<br\s*/?>", inner)
+        texts = [H.unescape(re.sub(r"<[^>]+>", "", x)).replace("\u200b", "").replace("\xa0", " ").strip() for x in segs]
+        if len(segs) < 2 or not all(YEAR_RE.match(t) for t in texts):
+            return m.group(0)
+        return "".join(f'<p class="font_8"{attrs}>{H.escape(t, quote=False)}</p>' for t in texts)
+    h = re.sub(r'<p class="font_8"((?: style="[^"]*")?)>(.*?)</p>', split_br, h, flags=re.S)
     return re.sub(r'<p class="font_8"((?: style="[^"]*")?)>(.*?)</p>', fix, h, flags=re.S)
 
 def apply_additions(page, h):
