@@ -96,11 +96,14 @@ ADDITIONS = json.load(open(ADD_FILE, encoding="utf8"))["items"] if os.path.exist
 YEAR_RE = re.compile(r'^\s*(\d{4}(?:\s*[-–]\s*\d{4})?)\s+\S')
 def cv_hang(h):
     """모바일 CV: '연도 내용' 문단을 연도 칸 / 내용 칸 두 칸으로 (줄이 넘어가도 내용끼리 정렬)."""
+    last = [None]  # 같은 섹션에서 바로 앞 항목의 연도 (같으면 연도를 한 번만 표시)
     def fix(m):
         attrs, inner = m.group(1), m.group(2)
-        text = H.unescape(re.sub(r"<[^>]+>", "", inner)).replace("\u200b", "")
+        text = H.unescape(re.sub(r"<[^>]+>", "", inner)).replace("\u200b", "").replace("\xa0", " ")
         ym = YEAR_RE.match(text)
         if not ym:
+            if text.strip():
+                last[0] = None  # 섹션 제목 등 → 연도 묶음 끊기
             return m.group(0)
         year = ym.group(1)
         parts = re.split(r"(<[^>]+>)", inner)
@@ -117,8 +120,18 @@ def cv_hang(h):
             if parts[j]:
                 break
         wide = " wide" if len(year) > 4 else ""
-        return (f'<p class="font_8 cv-e{wide}"{attrs}><span class="cv-y">{year}</span>'
+        same = year == last[0]
+        last[0] = year
+        return (f'<p class="font_8 cv-e{wide}{" same" if same else ""}"{attrs}><span class="cv-y">{"" if same else year}</span>'
                 f'<span class="cv-t">{"".join(parts)}</span></p>')
+    def split_br(m):  # Wix가 두 항목을 <br>로 한 문단에 넣은 경우 → 항목마다 문단 하나
+        attrs, inner = m.group(1), m.group(2)
+        segs = re.split(r"<br\s*/?>", inner)
+        texts = [H.unescape(re.sub(r"<[^>]+>", "", x)).replace("\u200b", "").replace("\xa0", " ").strip() for x in segs]
+        if len(segs) < 2 or not all(YEAR_RE.match(t) for t in texts):
+            return m.group(0)
+        return "".join(f'<p class="font_8"{attrs}>{H.escape(t, quote=False)}</p>' for t in texts)
+    h = re.sub(r'<p class="font_8"((?: style="[^"]*")?)>(.*?)</p>', split_br, h, flags=re.S)
     return re.sub(r'<p class="font_8"((?: style="[^"]*")?)>(.*?)</p>', fix, h, flags=re.S)
 
 def apply_additions(page, h):
