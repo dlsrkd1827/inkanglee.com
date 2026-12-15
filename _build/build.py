@@ -93,6 +93,34 @@ def clean_rich(h):
 ADD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "text_additions.json")
 ADDITIONS = json.load(open(ADD_FILE, encoding="utf8"))["items"] if os.path.exists(ADD_FILE) else []
 
+YEAR_RE = re.compile(r'^\s*(\d{4}(?:\s*[-–]\s*\d{4})?)\s+\S')
+def cv_hang(h):
+    """모바일 CV: '연도 내용' 문단을 연도 칸 / 내용 칸 두 칸으로 (줄이 넘어가도 내용끼리 정렬)."""
+    def fix(m):
+        attrs, inner = m.group(1), m.group(2)
+        text = H.unescape(re.sub(r"<[^>]+>", "", inner)).replace("\u200b", "")
+        ym = YEAR_RE.match(text)
+        if not ym:
+            return m.group(0)
+        year = ym.group(1)
+        parts = re.split(r"(<[^>]+>)", inner)
+        for i, t in enumerate(parts):  # 태그 밖 글자에서 첫 연도만 빼냄
+            if not t.startswith("<") and year in t:
+                parts[i] = t.replace(year, "", 1)
+                break
+        else:
+            return m.group(0)
+        for j in range(i, len(parts)):  # 연도 뒤 첫 글자 앞 공백 제거 (내용 칸 왼쪽 정렬)
+            if parts[j].startswith("<"):
+                continue
+            parts[j] = re.sub(r"^(?:\s|&nbsp;|\u00a0)+", "", parts[j])
+            if parts[j]:
+                break
+        wide = " wide" if len(year) > 4 else ""
+        return (f'<p class="font_8 cv-e{wide}"{attrs}><span class="cv-y">{year}</span>'
+                f'<span class="cv-t">{"".join(parts)}</span></p>')
+    return re.sub(r'<p class="font_8"((?: style="[^"]*")?)>(.*?)</p>', fix, h, flags=re.S)
+
 def apply_additions(page, h):
     """heading 과 글자가 같은 문단 바로 다음(=그 목록 맨 위)에, 다음 문단과 같은 모양의 새 줄을 넣는다."""
     # 새 섹션: "before" 로 지정한 제목 바로 앞에 [제목, 항목들, 빈 줄 2개] 를 넣는다
@@ -524,6 +552,8 @@ def build():
         if MOBILE_DIR:
             mp = Page(name, label, pdir=os.path.join(MOBILE_DIR, name), pfx="m-", imgmap=pg.imgmap)
             mmain = mp.body()
+            if name == "cv":
+                mmain = cv_hang(mmain)
             mcss = mp.css
         title = pg.seo.get("title") or f"{label} | leeinkang"
         if "|" not in title:
