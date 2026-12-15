@@ -95,7 +95,7 @@ ADDITIONS = json.load(open(ADD_FILE, encoding="utf8"))["items"] if os.path.exist
 
 YEAR_RE = re.compile(r'^\s*(\d{4}(?:\s*[-–]\s*\d{4})?)\s+\S')
 def cv_hang(h):
-    """CV(웹·모바일): '연도 내용' 문단을 연도 칸 / 내용 칸 두 칸으로 (줄이 넘어가도 내용끼리 정렬)."""
+    """모바일 CV: '연도 내용' 문단을 연도 칸 / 내용 칸 두 칸으로 (줄이 넘어가도 내용끼리 정렬)."""
     def fix(m):
         attrs, inner = m.group(1), m.group(2)
         text = H.unescape(re.sub(r"<[^>]+>", "", inner)).replace("\u200b", "")
@@ -548,8 +548,6 @@ def build():
             continue
         pg = Page(name, label)
         main = pg.body()
-        if name == "cv":
-            main = cv_hang(main)
         mmain, mcss = "", []
         if MOBILE_DIR:
             mp = Page(name, label, pdir=os.path.join(MOBILE_DIR, name), pfx="m-", imgmap=pg.imgmap)
