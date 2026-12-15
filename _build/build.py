@@ -414,7 +414,8 @@ def mobile_nav(current):
         cur = ' aria-current="page"' if f == current else ""
         return f'<li><a href="{f}.html"{cur}>{H.escape(label)}</a></li>'
     open_ = current in [a[0] for a in ARCHIVE] + ["memory"]
-    items = '<li><a href="index.html">LEE IN KANG</a></li>'
+    items = ('<li><a href="index.html">LEE IN KANG</a></li>'
+             '<li class="m-works"><a href="index.html"' + (' aria-current="page"' if current == "index" else '') + '>Works</a></li>')
     if SHOW_WORKS_IN_MENU:
         items += "".join(li(f, l) for f, l in CUSTOM)
         items += "".join(li(f, l) for f, _, l in WORKS)

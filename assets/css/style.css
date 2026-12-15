@@ -220,13 +220,13 @@ main { padding-bottom: 80px; overflow-x: clip; }
   }
   .m-burger span {
     position: absolute;
-    left: 14px;
-    width: 22px; height: 2px;
+    left: 16px;
+    width: 18px; height: 1.5px;
     background: rgb(var(--color_13));
   }
-  .m-burger span:nth-child(1) { top: 15px; }
+  .m-burger span:nth-child(1) { top: 18px; }
   .m-burger span:nth-child(2) { top: 24px; }
-  .m-burger span:nth-child(3) { top: 33px; }
+  .m-burger span:nth-child(3) { top: 30px; }
 
   /* 사이드 메뉴: 왼쪽에서 화면의 3/4 만 나오고, 나머지는 어둡게 비침 (바깥 탭하면 닫힘) */
   .m-menu {
@@ -270,8 +270,8 @@ main { padding-bottom: 80px; overflow-x: clip; }
   .m-close::before, .m-close::after {
     content: "";
     position: absolute;
-    top: 24px; left: 13px;
-    width: 24px; height: 1.5px;
+    top: 24px; left: 16px;
+    width: 18px; height: 1.5px;
     background: rgb(var(--color_13));
   }
   .m-close::before { transform: rotate(45deg); }
@@ -279,6 +279,7 @@ main { padding-bottom: 80px; overflow-x: clip; }
   .m-menu nav { position: relative; padding: 13px 0 40px 34px; }
   .m-menu ul { list-style: none; margin: 0; padding: 0; }
   .m-menu li { position: relative; width: 188px; }
+  .m-menu li.m-works { margin-top: 40px; } /* LEE IN KANG 아래 한 줄 띄우고 Works부터 */
   .m-menu a {
     display: block;
     height: 40px;
