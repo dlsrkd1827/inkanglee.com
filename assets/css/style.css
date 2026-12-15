@@ -493,10 +493,8 @@ main.home .tile:hover .cap { color: #000; }
 @media (max-width: 767px) { main.c .work-text.credit { margin-top: 12px; } main.c .work-text.credit p { font-size: 10px; } }
 main.c .work-text.credit p { font-size: 13px; color: var(--nav); }
 
-/* 모바일 CV: 연도 칸 고정 + 내용 칸 (줄이 넘어가도 내용끼리 정렬), 항목 사이 간격 */
-@media (max-width: 767px) {
-  main.m p.cv-e { display: grid; grid-template-columns: 2.9em minmax(0, 1fr); column-gap: .6em; margin: 0 0 5px; line-height: 1.45 !important; }
-  main.m p.cv-e.wide { grid-template-columns: auto minmax(0, 1fr); }
-  main.m p.cv-e .cv-y { font-weight: bold; }
-  main.m p.cv-e .cv-t > span:first-child { margin-left: 0; }
-}
+/* CV (웹·모바일): 연도 칸 고정 + 내용 칸 (줄이 넘어가도 내용끼리 정렬), 항목 사이 간격 */
+main p.cv-e { display: grid; grid-template-columns: 2.9em minmax(0, 1fr); column-gap: .6em; margin: 0 0 6px; line-height: 1.45 !important; }
+main p.cv-e.wide { grid-template-columns: auto minmax(0, 1fr); }
+main p.cv-e .cv-y { font-weight: bold; }
+@media (max-width: 767px) { main.m p.cv-e { margin-bottom: 5px; } }
