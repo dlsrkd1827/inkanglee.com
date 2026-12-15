@@ -10,7 +10,7 @@
                     폰에서는 head 의 스크립트가 viewport 를 width=320 으로 바꿔 원본처럼 확대된다. */
 :root {
   --sans: "Helvetica Neue", "Inter Tight", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
-  --serif: "EB Garamond", "Noto Serif KR", serif;
+  --serif: var(--sans); /* 예전 Wix 세리프(EB Garamond) 대신 사이트 전체 고딕으로 통일 */
   --kr: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; /* 원본 모바일 메뉴의 FB네오고딕 대체 */
 
   /* Wix 테마 색 */
@@ -361,7 +361,7 @@ main.c .work > :last-child { margin-bottom: 0; }
 /* 2013-2020 목록: 빈칸 없이 3열로 이어지게 */
 main.c .archive { width: 980px; max-width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 310px); justify-content: space-between; gap: 38px 0; align-items: start; }
 main.c .archive a { display: block; text-decoration: none; }
-main.c .archive .cap { margin: 0 0 6px; text-align: center; font: 400 17px/1.4 var(--serif); }
+main.c .archive .cap { margin: 0 0 6px; text-align: center; font: 300 15px/1.4 var(--sans); }
 main.c .archive img { width: 100%; height: auto; transition: opacity .2s; }
 main.c .archive a:hover img { opacity: .85; }
 
