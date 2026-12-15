@@ -457,7 +457,7 @@ main.home .tile:hover .cap { color: #000; }
 @media (max-width: 767px) {
   main.home .year { margin-bottom: 30px; }
   main.home .year h2 { font-size: 11px; margin-bottom: 8px; }
-  main.home .grid2 { gap: 20px 10px; }
+  main.home .grid2 { grid-template-columns: 1fr; gap: 24px; }
   main.home .tile .cap { margin-top: 5px; font-size: 10px; }
 }
 
