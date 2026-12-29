@@ -48,6 +48,7 @@ ALL = WORKS + [MEMORY] + ARCHIVE + TAIL
 CUSTOM = [
     ("highway-to-hell", "Highway to Hell: 사라질 기계들을 위한 마지막 파티 2026"),
     ("unheard-sukhi-kang", "예불 Yebul 2026"),
+    ("piano-chord-plate", "피아노 코드판 Piano Chord Plate 2024-2026"),
 ]
 CUSTOM_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "custom")
 SLUG2FILE = {urllib.parse.unquote(s).lower(): f for f, s, _ in ALL}
