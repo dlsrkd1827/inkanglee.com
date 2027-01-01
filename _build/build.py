@@ -91,6 +91,7 @@ def clean_rich(h):
     return map_fonts(h)
 
 # ---------- Wix 원본 글에 덧붙이는 항목 (text_additions.json) ----------
+CONTACT_EMAIL = "dlsrkd1827@naver.com"
 ADD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "text_additions.json")
 ADDITIONS = json.load(open(ADD_FILE, encoding="utf8"))["items"] if os.path.exists(ADD_FILE) else []
 
@@ -153,6 +154,9 @@ def apply_additions(page, h):
                 break
         else:
             print("  ! section anchor not found:", page, sec["before"])
+    if page == "contact":  # 제목 아래 빈 밑줄 칸에 메일 주소
+        h = re.sub(r'<span style="text-decoration:underline;"><span>\u200b</span></span>',
+                   f'<a href="mailto:{CONTACT_EMAIL}" style="font-family:var(--sans);">{CONTACT_EMAIL}</a>', h, count=1)
     for it in reversed([a for a in ADDITIONS if a["page"] == page and "before" not in a]):
         paras = list(re.finditer(r"<p[^>]*>.*?</p>", h, re.S))
         for i, m in enumerate(paras[:-1]):
