@@ -505,10 +505,27 @@ def asset_ver(rel):
     except OSError:
         return rel
 
+# 검색엔진 소유확인 태그·방문자 통계 코드: 이 파일에 넣으면 모든 페이지 <head>에 들어감
+CODES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site_codes.html")
+CODES = open(CODES_FILE, encoding="utf8").read().strip() if os.path.exists(CODES_FILE) else ""
+SITE_URL = "https://www.inkanglee.com/"
+PAGES = []  # write()로 만든 페이지 → sitemap.xml
+
+def write_sitemap():
+    urls = [SITE_URL + ("" if n == "index" else n + ".html") for n in dict.fromkeys(PAGES)]
+    with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf8", newline="\n") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join(f"<url><loc>{H.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
+    with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf8", newline="\n") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+
 def write(name, title, desc, body, bodycls="", extra=""):
+    PAGES.append(name)
     path = os.path.join(OUT, name + ".html")
     head = HEAD.format(title=H.escape(title), desc=H.escape(desc), bodycls=bodycls, extra=extra)
     head = head.replace('href="assets/css/style.css"', 'href="' + asset_ver("assets/css/style.css") + '"')
+    if CODES:
+        head = head.replace("</head>", CODES + "\n</head>", 1)
     foot = FOOT.replace('src="assets/js/site.js"', 'src="' + asset_ver("assets/js/site.js") + '"')
     with open(path, "w", encoding="utf8", newline="\n") as f:
         f.write(head)
@@ -586,6 +603,7 @@ def build():
         write(name, title, f"LEE IN KANG 이인강 — {label}", body,
               bodycls=f"page-{name}" + (" has-m" if mmain else ""), extra=extra)
         print(name, "img", pg.nimg, "vid", pg.nvid)
+    write_sitemap()
     if DOWNLOAD:
         download_all()
 
